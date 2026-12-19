@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنزيم — مختبر حركة الإنزيم | Eng Amer Karim · AK125</title>
+<meta name="description" content="مختبر تفاعلي لحركة الإنزيم: Vmax وKm والتثبيط التنافسي وغير التنافسي، بمنحنى حقيقي وأرقام لحظية.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Eng Amer Karim","identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarim114-hab","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181","https://cv-amer.vercel.app/"]}
+</script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#f2f5f7;color:#16222b;line-height:1.7}
+a{color:#0d6e6e}
+header.top{position:sticky;top:0;z-index:20;background:rgba(242,245,247,.94);border-bottom:1px solid #d5dee3;backdrop-filter:blur(6px)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.logo{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#4fd1c5,#0f766e 70%);box-shadow:0 2px 6px rgba(15,118,110,.35)}
+.brand small{display:block;font-weight:600;font-size:11.5px;color:#4b6572;letter-spacing:.3px}
+nav.main{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav.main a{text-decoration:none;color:#20414d;font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:9px;border:1px solid #d5dee3;background:#fff}
+nav.main a:hover{background:#e6f4f2;border-color:#9fd3cd}
+button.snd{border:1px solid #d5dee3;background:#fff;border-radius:9px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#20414d}
+button.snd[aria-pressed="true"]{background:#0f766e;color:#fff;border-color:#0f766e}
+section{padding:34px 0}
+h2{font-size:24px;margin:0 0 6px}
+p.lead{color:#4b6572;margin:0 0 18px;font-size:15px}
+.card{background:#fff;border:1px solid #dde5e9;border-radius:16px;box-shadow:0 6px 22px rgba(22,34,43,.06);padding:18px}
+#sceneWrap{position:relative;border-radius:18px;overflow:hidden;border:1px solid #cfdbe0;background:#dfe9ec}
+#sceneCanvas{display:block;width:100%;height:420px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}#sceneCanvas{height:300px}}
+label.row{display:block;margin:0 0 14px}
+label.row span{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:#20414d;margin-bottom:4px}
+label.row span b{color:#0f766e;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#0f766e}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.seg button{flex:1 1 120px;border:1px solid #d5dee3;background:#fff;border-radius:10px;padding:9px 8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#20414d}
+.seg button[aria-pressed="true"]{background:#0f766e;color:#fff;border-color:#0f766e}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:#f6fafb;border:1px solid #dde5e9;border-radius:12px;padding:10px 12px}
+.kpi em{display:block;font-style:normal;font-size:12px;color:#5a7480;font-weight:700}
+.kpi b{font-size:20px;color:#0b3b3b;font-variant-numeric:tabular-nums}
+#curveCanvas{display:block;width:100%;height:300px;background:#fbfdfd;border:1px solid #dde5e9;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 8px;border-bottom:1px solid #e3ebee;text-align:start}
+th{background:#eef5f6;font-size:12.5px;color:#31505c}
+td{font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:#5a7480}
+footer{border-top:1px solid #d5dee3;margin-top:20px;padding:22px 0;color:#4b6572;font-size:13px}
+footer .fw{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer a{text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topbar">
+  <div class="brand"><span class="logo"></span><span>إنزيم<small>Eng Amer Karim · AK125</small></span></div>
+  <nav class="main">
+    <a href="#lab">المختبر</a><a href="#curve">المنحنى</a><a href="#table">الجدول</a><a href="#about">إزاي بيحسب</a>
+  </nav>
+  <button class="snd" id="sndBtn" aria-pressed="false">الصوت: مقفول</button>
+</div></header>
+
+<section id="lab"><div class="wrap">
+  <h2>مختبر حركة الإنزيم</h2>
+  <p class="lead">حرّك التركيز والثوابت وشوف سرعة التفاعل بتتغير لحظياً على منضدة المختبر — أرقام حقيقية بمعادلة Michaelis–Menten.</p>
+  <div id="sceneWrap"><canvas id="sceneCanvas"></canvas></div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card">
+      <label class="row"><span>تركيز المادة [S] (mM) <b id="vS">5.0</b></span><input id="inS" type="range" min="0.1" max="40" step="0.1" value="5"></label>
+      <label class="row"><span>Vmax (µmol/min) <b id="vV">100</b></span><input id="inV" type="range" min="10" max="200" step="1" value="100"></label>
+      <label class="row"><span>Km (mM) <b id="vK">4.0</b></span><input id="inK" type="range" min="0.5" max="20" step="0.1" value="4"></label>
+      <label class="row"><span>تركيز المثبّط [I] (mM) <b id="vI">0.0</b></span><input id="inI" type="range" min="0" max="20" step="0.1" value="0"></label>
+      <label class="row"><span>Ki (mM) <b id="vKi">5.0</b></span><input id="inKi" type="range" min="0.5" max="20" step="0.1" value="5"></label>
+      <div class="seg" id="modeSeg">
+        <button data-mode="none" aria-pressed="true">بدون تثبيط</button>
+        <button data-mode="comp" aria-pressed="false">تنافسي</button>
+        <button data-mode="noncomp" aria-pressed="false">غير تنافسي</button>
+      </div>
+      <div class="out">
+        <div class="kpi"><em>سرعة التفاعل v</em><b id="oV">55.6</b></div>
+        <div class="kpi"><em>نسبة من Vmax</em><b id="oP">55.6%</b></div>
+        <div class="kpi"><em>Km الظاهرية</em><b id="oKm">4.00</b></div>
+        <div class="kpi"><em>Vmax الظاهرية</em><b id="oVmax">100.0</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <div id="curveWrap"><canvas id="curveCanvas"></canvas></div>
+      <p class="note" style="margin:10px 0 0">النقطة الخضراء هي وضعك الحالي. الخط المتقطع = Vmax/2، وعنده Km الظاهرية.</p>
+      <div class="out" style="margin-top:12px">
+        <div class="kpi"><em>كفاءة التحفيز v/[S]</em><b id="oEff">11.1</b></div>
+        <div class="kpi"><em>Km/Vmax (ثانية/ميكرومول)</em><b id="oRatio">0.040</b></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="curve"><div class="wrap">
+  <h2>إيه اللي بيحصل في الأنبوبة</h2>
+  <p class="lead">التثبيط التنافسي بيرفع Km بس (المادة والإنزيم بيتنافسوا على نفس الموقع)، وغير التنافسي بينزّل Vmax بس. جرّب التلاتة وشوف الفرق في الأرقام.</p>
+  <div class="card"><table><thead><tr><th>[S] (mM)</th><th>v بدون تثبيط</th><th>v تنافسي</th><th>v غير تنافسي</th></tr></thead><tbody id="tbl"></tbody></table></div>
+</div></section>
+
+<section id="table"><div class="wrap">
+  <h2>قياسات سريعة</h2>
+  <p class="lead">القيم عند نقط قياس ثابتة، بنفس Vmax وKm اللي انت مختارهم.</p>
+  <div class="card"><table><thead><tr><th>القياس</th><th>القيمة</th></tr></thead><tbody id="facts"></tbody></table></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>إزاي بيحسب</h2>
+  <div class="card">
+    <p style="margin:0 0 8px">معادلة Michaelis–Menten: <b>v = Vmax·[S] / (Km + [S])</b></p>
+    <p style="margin:0 0 8px">تثبيط تنافسي: <b>Km′ = Km·(1 + [I]/Ki)</b> وVmax ثابت.</p>
+    <p style="margin:0 0 8px">تثبيط غير تنافسي: <b>Vmax′ = Vmax / (1 + [I]/Ki)</b> وKm ثابت.</p>
+    <p class="note" style="margin:0">الأرقام تعليمية وبتتبع نفس المعادلات اللي في كتب الكيمياء الحيوية.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap fw">
+  <div>Eng Amer Karim · AK125</div>
+  <div><a href="#lab">فوق ↑</a></div>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var st={S:5,V:100,K:4,I:0,Ki:5,mode:"none"};
+  var errs=[];
+  window.addEventListener("error",function(e){errs.push(String(e.message));});
+  function appK(){ return st.mode==="comp" ? st.K*(1+st.I/st.Ki) : st.K; }
+  function appV(){ return st.mode==="noncomp" ? st.V/(1+st.I/st.Ki) : st.V; }
+  function vOf(S){ return appV()*S/(appK()+S); }
+  function compute(){ var K=appK(),V=appV(),v=vOf(st.S);
+    return {K:K,V:V,v:v,pct:V?100*v/V:0,eff:st.S>0?v/st.S:0,ratio:V?v/V:0}; }
+
+  function fmt(x,d){ return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d); }
+
+  var el=function(id){return document.getElementById(id);};
+
+  function paintNumbers(){
+    var c=compute();
+    el("vS").textContent=fmt(st.S,1);
+    el("vV").textContent=fmt(st.V,0);
+    el("vK").textContent=fmt(st.K,1);
+    el("vI").textContent=fmt(st.I,1);
+    el("vKi").textContent=fmt(st.Ki,1);
+    el("oV").textContent=fmt(c.v,1);
+    el("oP").textContent=fmt(c.pct,1)+"%";
+    el("oKm").textContent=fmt(c.K,2);
+    el("oVmax").textContent=fmt(c.V,1);
+    el("oEff").textContent=fmt(c.eff,2);
+    el("oRatio").textContent=fmt(c.ratio,3);
+  }
+
+  function paintTable(){
+    var rows=[], pts=[0.5,1,2,5,10,20,40];
+    for(var i=0;i<pts.length;i++){
+      var S=pts[i];
+      var vn=st.V*S/(st.K+S);
+      var vc=st.V*S/(st.K*(1+st.I/st.Ki)+S);
+      var vnn=(st.V/(1+st.I/st.Ki))*S/(st.K+S);
+      rows.push("<tr><td>"+fmt(S,1)+"</td><td>"+fmt(vn,1)+"</td><td>"+fmt(vc,1)+"</td><td>"+fmt(vnn,1)+"</td></tr>");
+    }
+    el("tbl").innerHTML=rows.join("");
+    var c=compute();
+    var facts=[
+      ["Vmax الفعلية", fmt(c.V,2)+" µmol/min"],
+      ["Km الفعلية", fmt(c.K,2)+" mM"],
+      ["سرعة عند [S] = Km", fmt(c.V/2,2)+" µmol/min"],
+      ["التركيز اللي بيدي 90% من Vmax", fmt(c.K*9,2)+" mM"],
+      ["نسبة [S]/Km", fmt(st.S/c.K,2)],
+      ["وضع التثبيط", st.mode==="none"?"بدون":(st.mode==="comp"?"تنافسي":"غير تنافسي")]
+    ];
+    el("facts").innerHTML=facts.map(function(f){return "<tr><td>"+f[0]+"</td><td>"+f[1]+"</td></tr>";}).join("");
+  }
+
+  /* ---------- curve ---------- */
+  var cc=el("curveCanvas"), cx=cc.getContext("2d");
+  function drawCurve(){
+    var dpr=window.devicePixelRatio||1, w=cc.clientWidth, h=cc.clientHeight;
+    cc.width=Math.round(w*dpr); cc.height=Math.round(h*dpr);
+    cx.setTransform(dpr,0,0,dpr,0,0);
+    cx.clearRect(0,0,w,h);
+    cx.direction="ltr";
+    var padL=46,padR=14,padT=14,padB=30;
+    var xmax=40, ymax=Math.max(10,appV()*1.05);
+    function X(s){ return padL+(s/xmax)*(w-padL-padR); }
+    function Y(v){ return h-padB-(v/ymax)*(h-padT-padB); }
+    cx.strokeStyle="#e3ebee"; cx.lineWidth=1;
+    for(var i=0;i<=4;i++){ var yy=padT+i*(h-padT-padB)/4; cx.beginPath(); cx.moveTo(padL,yy); cx.lineTo(w-padR,yy); cx.stroke(); }
+    cx.fillStyle="#5a7480"; cx.font="11px Tahoma, Arial"; cx.textAlign="right"; cx.textBaseline="middle";
+    for(var j=0;j<=4;j++){ var val=ymax*(1-j/4); cx.fillText(fmt(val,0), padL-6, padT+j*(h-padT-padB)/4); }
+    cx.textAlign="center"; cx.textBaseline="top";
+    for(var k=0;k<=4;k++){ cx.fillText(fmt(xmax*k/4,0), X(xmax*k/4), h-padB+6); }
+    /* Vmax/2 dashed */
+    cx.setLineDash([5,4]); cx.strokeStyle="#9fb6c0";
+    cx.beginPath(); cx.moveTo(padL,Y(appV()/2)); cx.lineTo(w-padR,Y(appV()/2)); cx.stroke();
+    /* curve */
+    cx.setLineDash([]); cx.strokeStyle="#0f766e"; cx.lineWidth=2.4; cx.beginPath();
+    for(var s=0;s<=xmax;s+=0.25){ var px=X(s), py=Y(vOf(s)); if(s===0) cx.moveTo(px,py); else cx.lineTo(px,py); }
+    cx.stroke();
+    /* current point */
+    var c=compute(), px2=X(st.S), py2=Y(c.v);
+    cx.strokeStyle="#0f766e"; cx.lineWidth=1; cx.setLineDash([3,3]);
+    cx.beginPath(); cx.moveTo(px2,h-padB); cx.lineTo(px2,py2); cx.lineTo(padL,py2); cx.stroke(); cx.setLineDash([]);
+    cx.fillStyle="#16a34a"; cx.beginPath(); cx.arc(px2,py2,5,0,Math.PI*2); cx.fill();
+    cx.fillStyle="#20414d"; cx.font="bold 11px Tahoma, Arial"; cx.textAlign="left"; cx.textBaseline="bottom";
+    cx.fillText("v="+fmt(c.v,1), Math.min(px2+8,w-58), py2-4);
+  }
+
+  /* ---------- scene: lab bench ---------- */
+  var sc=el("sceneCanvas"), sx=sc.getContext("2d"), t0=0, bubbles=[];
+  for(var b=0;b<16;b++){ bubbles.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,s:0.15+Math.random()*0.5}); }
+  function drawScene(ts){
+    var dpr=window.devicePixelRatio||1, w=sc.clientWidth, h=sc.clientHeight;
+    if(sc.width!==Math.round(w*dpr)||sc.height!==Math.round(h*dpr)){ sc.width=Math.round(w*dpr); sc.height=Math.round(h*dpr); }
+    sx.setTransform(dpr,0,0,dpr,0,0);
+    sx.clearRect(0,0,w,h); sx.direction="ltr";
+    /* wall */
+    var wall=sx.createLinearGradient(0,0,0,h*0.62);
+    wall.addColorStop(0,"#eef4f6"); wall.addColorStop(1,"#dbe7ea");
+    sx.fillStyle=wall; sx.fillRect(0,0,w,h*0.62);
+    /* window light */
+    sx.fillStyle="rgba(255,255,255,0.55)";
+    sx.beginPath(); sx.moveTo(w*0.06,0); sx.lineTo(w*0.40,0); sx.lineTo(w*0.30,h*0.62); sx.lineTo(w*0.02,h*0.62); sx.closePath(); sx.fill();
+    /* bench */
+    sx.fillStyle="#c9b79c"; sx.fillRect(0,h*0.60,w,h*0.40);
+    sx.fillStyle="#b8a68c"; sx.fillRect(0,h*0.60,w,7);
+    sx.fillStyle="rgba(0,0,0,0.07)"; sx.fillRect(0,h*0.86,w,h*0.14);
+    sx.fillStyle="#a8977e"; sx.fillRect(0,h*0.855,w,3);
+    /* notebook + pen on bench */
+    sx.save(); sx.translate(w*0.055,h*0.70); sx.rotate(-0.04);
+    sx.fillStyle="#f3f7f8"; sx.strokeStyle="#c6d3d8"; sx.lineWidth=1.5; sx.fillRect(0,0,w*0.17,h*0.11); sx.strokeRect(0,0,w*0.17,h*0.11);
+    sx.strokeStyle="#dbe6e9"; sx.lineWidth=1;
+    for(var ln=1;ln<5;ln++){ sx.beginPath(); sx.moveTo(8,ln*(h*0.022)); sx.lineTo(w*0.17-10,ln*(h*0.022)); sx.stroke(); }
+    sx.fillStyle="rgba(0,0,0,0.07)"; sx.fillRect(3,3,w*0.17,h*0.11); sx.restore();
+    sx.fillStyle="#2f4858"; sx.fillRect(w*0.245,h*0.745,w*0.075,4);
+    sx.fillStyle="#8fb3bf"; sx.fillRect(w*0.245,h*0.745,w*0.016,4);
+    /* rack with tubes */
+    var rx=w*0.60, ry=h*0.735, tw=w*0.055, th=h*0.20;
+    sx.fillStyle="#8f9aa2"; sx.fillRect(rx-8,ry-th-8,tw*4+16,10);
+    for(var i=0;i<4;i++){
+      var x=rx+i*(tw+6), y=ry-th;
+      sx.fillStyle="#e8f2f4"; sx.strokeStyle="#b9c8cd"; sx.lineWidth=1.5;
+      sx.beginPath(); sx.moveTo(x,y); sx.lineTo(x+tw,y); sx.lineTo(x+tw,y+th*0.7); sx.quadraticCurveTo(x+tw/2,y+th*1.05,x,y+th*0.7); sx.closePath(); sx.fill(); sx.stroke();
+      var lvl=0.30+0.16*Math.sin((ts/1400)+i);
+      sx.fillStyle=i%2?"#7dd3c8":"#a7d8a0";
+      sx.beginPath(); sx.moveTo(x+2,y+th*(1-lvl)); sx.lineTo(x+tw-2,y+th*(1-lvl)); sx.lineTo(x+tw-2,y+th*0.72); sx.quadraticCurveTo(x+tw/2,y+th*1.02,x+2,y+th*0.72); sx.closePath(); sx.fill();
+    }
+    /* beaker with bubbles */
+    var bx=w*0.36, by=h*0.755, bw=w*0.16, bh=h*0.22;
+    sx.fillStyle="rgba(214,235,238,0.85)"; sx.strokeStyle="#9fb6c0"; sx.lineWidth=2;
+    sx.beginPath(); sx.moveTo(bx,by-bh); sx.lineTo(bx+bw,by-bh); sx.lineTo(bx+bw,by-bh*0.18); sx.quadraticCurveTo(bx+bw/2,by+bh*0.06,bx,by-bh*0.18); sx.closePath(); sx.fill(); sx.stroke();
+    sx.save(); sx.beginPath(); sx.rect(bx+1,by-bh*0.80,bw-2,bh*0.82); sx.clip();
+    for(var q=0;q<bubbles.length;q++){
+      var B=bubbles[q]; B.y-=B.s*0.006; if(B.y<0) B.y=1;
+      sx.fillStyle="rgba(255,255,255,0.75)";
+      sx.beginPath(); sx.arc(bx+B.x*bw, by-bh*0.80+B.y*(bh*0.78), B.r, 0, Math.PI*2); sx.fill();
+    }
+    sx.restore();
+    /* digital readout */
+    sx.fillStyle="#16222b"; sx.fillRect(w*0.66,h*0.10,w*0.28,h*0.13);
+    sx.fillStyle="#4ade80"; sx.font="700 "+Math.round(h*0.052)+"px Tahoma, Arial"; sx.textAlign="center"; sx.textBaseline="middle";
+    sx.fillText(fmt(compute().v,1), w*0.80, h*0.145);
+    sx.fillStyle="rgba(255,255,255,0.75)"; sx.font="600 "+Math.round(h*0.028)+"px Tahoma, Arial";
+    sx.fillText("umol/min", w*0.80, h*0.198);
+    /* AK125 chip above bench, clear of objects */
+    sx.fillStyle="rgba(22,34,43,0.62)"; sx.fillRect(w*0.03,h*0.06,w*0.26,h*0.075);
+    sx.fillStyle="#eafaf4"; sx.font="700 "+Math.round(h*0.028)+"px Tahoma, Arial";
+    sx.fillText("Eng Amer Karim · AK125", w*0.16, h*0.098);
+    /* shadows */
+    sx.fillStyle="rgba(0,0,0,0.08)";
+    sx.beginPath(); sx.ellipse(bx+bw/2,by+4,bw*0.6,6,0,0,Math.PI*2); sx.fill();
+    sx.beginPath(); sx.ellipse(rx+tw*2,ry+4,tw*2.4,6,0,0,Math.PI*2); sx.fill();
+  }
+
+  /* ---------- sound ---------- */
+  var actx=null, sndOn=false, timer=null;
+  function beep(){
+    if(!sndOn||!actx) return;
+    var o=actx.createOscillator(), g=actx.createGain();
+    o.type="sine"; o.frequency.value=300+Math.random()*260;
+    g.gain.value=0.0001; o.connect(g); g.connect(actx.destination);
+    var now=actx.currentTime;
+    g.gain.exponentialRampToValueAtTime(0.09, now+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now+0.22);
+    o.start(now); o.stop(now+0.24);
+  }
+  el("sndBtn").addEventListener("click",function(){
+    sndOn=!sndOn; this.setAttribute("aria-pressed",String(sndOn));
+    this.textContent=sndOn?"الصوت: شغّال":"الصوت: مقفول";
+    if(sndOn){ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume(); beep(); timer=setInterval(beep,900); }
+    else if(timer){ clearInterval(timer); timer=null; }
+  });
+
+  /* ---------- inputs ---------- */
+  function bind(id,key,scale){
+    el(id).addEventListener("input",function(){ st[key]=parseFloat(this.value)*(scale||1); render(); });
+  }
+  bind("inS","S"); bind("inV","V"); bind("inK","K"); bind("inI","I"); bind("inKi","Ki");
+  var segs=document.querySelectorAll("#modeSeg button");
+  for(var s2=0;s2<segs.length;s2++){ segs[s2].addEventListener("click",function(){
+    st.mode=this.getAttribute("data-mode");
+    for(var m=0;m<segs.length;m++) segs[m].setAttribute("aria-pressed",String(segs[m]===this));
+    render();
+  }); }
+
+  function render(){ paintNumbers(); paintTable(); drawCurve(); }
+
+  function loop(ts){ if(!t0) t0=ts; drawScene(ts); requestAnimationFrame(loop); }
+
+  window.addEventListener("resize",function(){ drawCurve(); });
+  render();
+  requestAnimationFrame(loop);
+
+  window.__enzim={state:st,compute:compute,vOf:vOf,appK:appK,appV:appV,errors:errs,
+    set:function(o){ for(var k in o) st[k]=o[k]; render(); return compute(); }};
+})();
+</script>
+</body>
+</html>
